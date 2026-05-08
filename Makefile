@@ -143,7 +143,16 @@ run:
 		echo "  Linux: gem install bundler"; \
 		exit 1; \
 	fi
-	@cd docs && \
+	@if [ -z "$$SSL_CERT_FILE" ]; then \
+		for p in /opt/homebrew/etc/ca-certificates/cert.pem /usr/local/etc/ca-certificates/cert.pem; do \
+			if [ -f "$$p" ]; then \
+				export SSL_CERT_FILE="$$p"; \
+				echo "  >  Using CA bundle $$SSL_CERT_FILE (Homebrew Ruby's default trust store often can't verify github.com for jekyll-remote-theme; set SSL_CERT_FILE in your shell to override)"; \
+				break; \
+			fi; \
+		done; \
+	fi; \
+	cd docs && \
 		echo "  >  Installing Jekyll dependencies ..."; \
 		bundle install; \
 		echo "  >  Starting Jekyll server at http://localhost:4000 ..."; \
