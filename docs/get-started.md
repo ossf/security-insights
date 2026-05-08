@@ -34,34 +34,30 @@ For a complete listing of optional fields — release attestations, security too
 
 ## Multi-repository path
 
-In this layout, project-level information lives in one *parent* file, and each repository in the project has its own *child* file that inherits from the parent.
-
 ### The parent file
 
-The parent file lives in **one chosen repository** (typically your project's primary or organizational repo) and contains the `project:` section. Use [`example-multi-repository-project.yml`][parent] as a starting point.
+The parent file lives in one chosen repository and holds the `project:` section. Start from [`example-multi-repository-project.yml`][parent].
 
-> **Important:** the parent file must be reachable over HTTPS as **raw content**, not as a rendered HTML page. Consumers fetch the URL with a plain GET and expect a `text/plain` or `application/yaml` response. For files hosted on GitHub, that means a `https://raw.githubusercontent.com/...` URL — a regular `https://github.com/.../blob/...` URL returns HTML and will fail.
+> **Important:** the parent file must be reachable over HTTPS as **raw content**, not as a rendered HTML page. Consumers fetch the URL with a plain GET and expect a `text/plain` or `application/yaml` response. On GitHub, that means a `https://raw.githubusercontent.com/...` URL — a regular `https://github.com/.../blob/...` URL returns HTML and will fail.
 
 ### The child files
 
-Each other repository in the project gets a child file that references the parent. A child file:
+Each other repository in the project gets a child file that:
 
 - sets `header.project-si-source` to the **raw URL of the parent file**,
-- omits the `project:` section entirely (it inherits from the parent),
-- contains its own `repository:` section describing that specific repository.
+- omits the `project:` section entirely (inherited from the parent),
+- contains its own `repository:` section.
 
-Use [`example-multi-repository-project-reuse.yml`][child] as a starting point. Compare it side-by-side with the parent example to see exactly what each file contributes.
+Start from [`example-multi-repository-project-reuse.yml`][child].
 
 ### Where to put what
 
 | Belongs in the parent file | Belongs in each child file |
 |---|---|
-| Project name, administrators, homepage, funding | The repository's URL and status |
-| Project documentation links (quickstart, code of conduct, etc.) | The repository's license |
-| Vulnerability reporting policy and contact | The repository's core team |
-| The list of all repositories in the project | The repository's release process and security tooling |
-
-When you change a project-level value (e.g., a new vulnerability reporting contact), you only edit the parent file — every child picks it up on the next read.
+| Project name, administrators, homepage, funding | Repository URL and status |
+| Project documentation links (quickstart, code of conduct, etc.) | Repository license |
+| Vulnerability reporting policy and contact | Repository core team |
+| The list of all repositories in the project | Repository release process and security tooling |
 
 ## Validate your file
 

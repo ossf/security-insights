@@ -3,37 +3,24 @@
 
 <img align="right" src="docs/assets/security-insights-logo.png" alt="Security Insights Logo" width="200">
 
-Security Insights provides a mechanism for projects to report information about their security in a machine-processable way. It is formatted as a YAML file to make it easy to read and edit by humans.
+Security Insights is a standardized YAML format that lets open source projects self-report their security practices, policies, and processes in a machine-processable way. It fills the gap between simplified solutions like `SECURITY.md` and comprehensive automated solutions like SBOMs — recording elements that must be self-asserted by the project itself.
 
-The data tracked within this specification is intended to fill the gaps between simplified solutions such as `SECURITY.md` and comprehensive automated solutions such as SBOMs. In that gap lay elements that must be self-reported by projects to allow end-users to make informed security decisions.
+It's intended to be useful for:
 
-## What is Security Insights?
-
-Security Insights is a standardized YAML format that enables open source projects to self-report their security practices, policies, and processes. This information helps:
-
-- **Project maintainers** communicate their security posture clearly
-- **Security researchers** understand how to report vulnerabilities
-- **End users and organizations** evaluate the security of dependencies
-- **Automated tools** parse and analyze security information consistently
+- **Project maintainers** communicating their security posture clearly
+- **Security researchers** finding how to report vulnerabilities
+- **End users and organizations** evaluating the security of dependencies
+- **Automated tools** parsing and analyzing security information consistently
 
 ## Quick Start
 
 ### For Project Maintainers
 
-The [Get Started guide](https://security-insights.openssf.org/get-started.html) walks you through producing a valid `security-insights.yml`, including:
-
-- whether to use a single-file layout or split across multiple repositories,
-- copyable starting examples for each layout,
-- the canonical `cue vet` command for validation, and
-- where to publish the file so consuming tools can find it.
-
-A single-repository project typically takes about 30 minutes from first read to a validated file.
+The [Get Started guide](https://security-insights.openssf.org/get-started.html) covers single-repo and multi-repo layouts, copyable examples, and the validation command. A single-repository project typically takes about 30 minutes from first read to a validated file.
 
 ### For Consumers
 
-Look for `security-insights.yml` at the repository root or in the source-forge directory (`.github/`, `.gitlab/`, etc.). Treat the file as describing the project at the commit or release artifact it ships with.
-
-For multi-repository projects, a child file's `header.project-si-source` field points at the raw URL of the parent file containing the `project:` section; consumers should fetch and merge that data.
+Look for `security-insights.yml` at the repository root or in the source-forge directory (`.github/`, `.gitlab/`, etc.). Treat the file as describing the project at the commit or release artifact it ships with. For multi-repository projects, a child file's `header.project-si-source` points at the raw URL of the parent file containing the `project:` section; consumers should fetch and merge that data.
 
 ## Documentation
 
@@ -47,9 +34,7 @@ For multi-repository projects, a child file's `header.project-si-source` field p
 
 ## Releases
 
-The Git repository typically remains unchanged from the latest release, but may diverge as incremental development takes place in preparation for an upcoming release. Any differences between the latest release and the main branch should be considered as non-authoritative previews of the next release.
-
-You may download the official schema in the [latest release](https://github.com/ossf/security-insights/releases/latest).
+The repository's `main` branch may diverge from the latest tagged release as work lands toward the next version; treat the difference as a non-authoritative preview. The current authoritative schema is published with the [latest release](https://github.com/ossf/security-insights/releases/latest).
 
 ## Tooling Ecosystem
 
@@ -62,12 +47,5 @@ As the adoption of Security Insights grows, so does the opportunity to automatic
 
 ## Contributing
 
-The specification is maintained by the [Security Insights maintainers](https://github.com/ossf/security-insights/blob/main/docs/MAINTAINERS.md) according to the [governance documentation](https://github.com/ossf/security-insights/blob/main/docs/GOVERNANCE.md).
-
-Discussion and feedback should take place in [GitHub Issues](https://github.com/ossf/security-insights/issues). We ask that you follow the [Security Insights Enhancement Proposal](https://github.com/ossf/security-insights/blob/main/docs/GOVERNANCE.md#security-insights-enhancement-proposals) process to explore potential changes to the specification.
-
-## Get Involved
-
-- **Slack**: Join the [OpenSSF Security Insights channel](https://openssf.slack.com/messages/security_insights/)
-- **GitHub**: Contribute at [ossf/security-insights](https://github.com/ossf/security-insights)
+The specification is maintained by [the Security Insights maintainers](https://github.com/ossf/security-insights/blob/main/docs/MAINTAINERS.md) per the [governance documentation](https://github.com/ossf/security-insights/blob/main/docs/GOVERNANCE.md). Discussion happens in [GitHub Issues](https://github.com/ossf/security-insights/issues) and the OpenSSF Slack [#security_insights](https://openssf.slack.com/messages/security_insights/) channel; spec changes follow the [Security Insights Enhancement Proposal](https://github.com/ossf/security-insights/blob/main/docs/GOVERNANCE.md#security-insights-enhancement-proposals) process.
 
