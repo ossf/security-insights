@@ -25,39 +25,32 @@ Security Insights is a standardized YAML format that enables open source project
 
 ## Quick Start
 
-### For Consumers
-
-Consumers of the `security-insights.yml` file(s) provided by projects should assume the contents is only relative to the commit or release artifact it is associated with.
-
-The specification enables automated tooling to parse and analyze security information. Look for `security-insights.yml` in the root of repositories, or in the source forge directory (e.g. `.github/` or `.gitlab/`).
-
 ### For Project Maintainers
 
-Projects adopting the specification in a single repository should be able to get started and produce a useful `security-insights.yml` in about 30 minutes.
+The [Get Started guide](https://security-insights.openssf.org/get-started.html) walks you through producing a valid `security-insights.yml`, including:
 
-**Getting Started:**
-1. Review the [Schema Documentation](/schema.md) to understand available fields
-2. Start with the [minimum example](https://github.com/ossf/security-insights/blob/main/examples/example-minimum.yml)
-3. Place your `security-insights.yml` file in the root of your repository or in your source forge directory (e.g. `.github/` or `.gitlab/`) to support automated detection
-4. Validate your file using [`cue vet`](https://cuelang.org/docs/introduction/installation/) against the [CUE schema](https://github.com/ossf/security-insights/blob/main/spec/schema.cue)
+- whether to use a single-file layout or split across multiple repositories,
+- copyable starting examples for each layout,
+- the canonical `cue vet` command for validation, and
+- where to publish the file so consuming tools can find it.
 
-**Multi-Repository Projects:**
+A single-repository project typically takes about 30 minutes from first read to a validated file.
 
-More complex projects will want to take advantage of the `header.project-si-source` value to allow for multiple repositories to reference a shared location for project data.
+### For Consumers
 
-See the [multi-repository examples](https://github.com/ossf/security-insights/tree/main/examples) for details.
+Look for `security-insights.yml` at the repository root or in the source-forge directory (`.github/`, `.gitlab/`, etc.). Treat the file as describing the project at the commit or release artifact it ships with.
 
-**Ongoing Maintenance:**
-As your project evolves, keep your `security-insights.yml` file up to date. Consider scheduling periodic reminders (every 1, 3, or 6 months) to ensure the information remains accurate.
+For multi-repository projects, a child file's `header.project-si-source` field points at the raw URL of the parent file containing the `project:` section; consumers should fetch and merge that data.
 
 ## Documentation
 
+- **[Get Started](https://security-insights.openssf.org/get-started.html)** - Step-by-step guide for producing a valid file
 - **[Schema Documentation](/schema.md)** - Complete reference for all fields in the specification
-- **[Examples](https://github.com/ossf/security-insights/tree/main/examples)** - Example files for different use cases:
-  - [example-minimum.yml](https://github.com/ossf/security-insights/blob/main/examples/example-minimum.yml) - Minimal required fields
-  - [example-full.yml](https://github.com/ossf/security-insights/blob/main/examples/example-full.yml) - All possible fields
-  - [example-multi-repository-project.yml](https://github.com/ossf/security-insights/blob/main/examples/example-multi-repository-project.yml) - Primary repository for multi-repo projects
-  - [example-multi-repository-project-reuse.yml](https://github.com/ossf/security-insights/blob/main/examples/example-multi-repository-project-reuse.yml) - Secondary repository example
+- **[Examples](https://github.com/ossf/security-insights/tree/main/examples)** - Starting points for each layout:
+  - [example-minimum.yml](https://github.com/ossf/security-insights/blob/main/examples/example-minimum.yml) - Single repository, minimal required fields
+  - [example-full.yml](https://github.com/ossf/security-insights/blob/main/examples/example-full.yml) - Single repository, all possible fields
+  - [example-multi-repository-project.yml](https://github.com/ossf/security-insights/blob/main/examples/example-multi-repository-project.yml) - Multi-repo: parent file holding the `project:` section
+  - [example-multi-repository-project-reuse.yml](https://github.com/ossf/security-insights/blob/main/examples/example-multi-repository-project-reuse.yml) - Multi-repo: child file referencing the parent
 
 ## Releases
 

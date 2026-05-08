@@ -53,29 +53,15 @@ This specification provides a mechanism for projects to report information about
 
 ### How do I get started as a project maintainer?
 
-Projects adopting the specification in a single repository should be able to get started and produce a useful `security-insights.yml` in about 30 minutes.
-
-**Getting Started:**
-1. Review the [Schema Documentation](schema.md) to understand available fields
-2. Start with the [minimum example](https://github.com/ossf/security-insights/blob/main/examples/example-minimum.yml)
-3. Place your `security-insights.yml` file in the root of your repository or in your source forge directory (e.g. `.github/` or `.gitlab/`) to support automated detection
-4. Validate your file using [`cue vet`](https://cuelang.org/docs/introduction/installation/) against the [CUE schema](https://github.com/ossf/security-insights/blob/main/spec/schema.cue)
+See the [Get Started guide](get-started.md). It walks through both the single-repository and multi-repository layouts, with copyable examples and the validation command.
 
 ### Where should I place the security-insights.yml file?
 
-Place your `security-insights.yml` file in the root of your repository or in your source forge directory (e.g. `.github/` or `.gitlab/`) to support automated detection. Consumers of the `security-insights.yml` file(s) should look for it in these locations.
-
-### How do I validate my security-insights.yml file?
-
-Validate your file using [`cue vet`](https://cuelang.org/docs/introduction/installation/) against the [CUE schema](https://github.com/ossf/security-insights/blob/main/spec/schema.cue). You can also use linter tools that help users to check the YAML file schema.
+At the repository root (`security-insights.yml`) or in the source-forge directory (`.github/security-insights.yml`, `.gitlab/security-insights.yml`, etc.). Tools that consume the file look in these locations.
 
 ### What's the minimum required information?
 
-The minimum viable product (MVP) should provide the following information:
-- Procedure to report a vulnerability (security contact, Vulnerability Disclosure Policy (VDP))
-- Owners contacts
-
-See the [minimum example](https://github.com/ossf/security-insights/blob/main/examples/example-minimum.yml) for a complete reference.
+At minimum, the file should let a reader contact a maintainer, find the vulnerability disclosure policy, and identify the repository's basic posture. The [minimum example](https://github.com/ossf/security-insights/blob/main/examples/example-minimum.yml) is the canonical starting point — every field it shows is a reasonable default to fill in or drop.
 
 ## Trust and Reliability
 
@@ -121,11 +107,9 @@ A changelog is maintained, detailing all changes made in each release (major, mi
 
 ### How do I handle multi-repository projects?
 
-More complex projects will want to take advantage of the `header.project-si-source` value to allow for multiple repositories to reference a shared location for project data.
+Publish a *parent* file containing the `project:` section in one repository, and a *child* file in each of the other repositories that sets `header.project-si-source` to the raw URL of the parent. Children inherit project-level data from the parent and only need to describe their own repository.
 
-See the [multi-repository examples](https://github.com/ossf/security-insights/tree/main/examples) for details:
-- [example-multi-repository-project.yml](https://github.com/ossf/security-insights/blob/main/examples/example-multi-repository-project.yml) - Primary repository for multi-repo projects
-- [example-multi-repository-project-reuse.yml](https://github.com/ossf/security-insights/blob/main/examples/example-multi-repository-project-reuse.yml) - Secondary repository example
+The [multi-repository path in the Get Started guide](get-started.md#multi-repository-path) covers the mechanics — including the raw-URL requirement that catches most first-time setups — and points at the parent and child example files.
 
 ### How often should I update my security-insights.yml file?
 
