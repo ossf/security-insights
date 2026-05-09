@@ -149,4 +149,15 @@ run:
 		echo "  >  Starting Jekyll server at http://localhost:4000 ..."; \
 		bundle exec jekyll serve --host 0.0.0.0
 
-PHONY: lintcue lintyml cuegen genopenapi genindex gendocs genpdf start run
+stop:
+	@echo "  >  Stopping Jekyll site ..."
+	@PIDS=$$(lsof -ti tcp:4000 2>/dev/null); \
+	if [ -n "$$PIDS" ]; then \
+		echo "  >  Killing processes on port 4000: $$PIDS"; \
+		kill $$PIDS; \
+		echo "  >  Jekyll site stopped."; \
+	else \
+		echo "  >  No process listening on port 4000."; \
+	fi
+
+.PHONY: lintcue lintyml cuegen genopenapi genindex gendocs genpdf start run stop
