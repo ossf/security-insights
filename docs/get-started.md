@@ -18,6 +18,15 @@ This page walks through producing a valid file. Pick the path that matches the s
 
 When in doubt, start with the single-repository path. You can move to a parent/child layout later without invalidating existing files.
 
+<div class="tabs">
+  <input type="radio" id="tab-single" name="repo-tabs" checked>
+  <input type="radio" id="tab-multi" name="repo-tabs">
+  <div class="tab-bar" role="tablist">
+    <label for="tab-single" role="tab">Single repository</label>
+    <label for="tab-multi" role="tab">Multiple repositories</label>
+  </div>
+  <div class="tab-panel" id="panel-single" role="tabpanel" markdown="1">
+
 ## Single-repository path
 
 1. Copy [`example-minimum.yml`][min] into your repository as `security-insights.yml`. Recommended locations, in priority order:
@@ -31,6 +40,9 @@ When in doubt, start with the single-repository path. You can move to a parent/c
 4. [Validate the file](#validate-your-file).
 
 For a complete listing of optional fields — release attestations, security tools, third-party assessments, and more — see [`example-full.yml`][full] and the [schema reference](schema.md).
+
+  </div>
+  <div class="tab-panel" id="panel-multi" role="tabpanel" markdown="1">
 
 ## Multi-repository path
 
@@ -58,6 +70,9 @@ Start from [`example-multi-repository-project-reuse.yml`][child].
 | Project documentation links (quickstart, code of conduct, etc.) | Repository license |
 | Vulnerability reporting policy and contact | Repository core team |
 | The list of all repositories in the project | Repository release process and security tooling |
+
+  </div>
+</div>
 
 ## Validate your file
 
