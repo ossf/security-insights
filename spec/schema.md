@@ -484,7 +484,7 @@ Email is a valid email address
 SchemaVersion is a version string in the format X.Y.Z
 
 - **Type**: `string`
-- **Value**: `^[1-9]+\\.[0-9]+\\.[0-9]+$`
+- **Value**: `^(0|[1-9][0-9]*)\\.[0-9]+\\.[0-9]+$`
 
 ---
 

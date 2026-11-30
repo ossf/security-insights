@@ -16,7 +16,7 @@ import (
 #Date: time.Format("2006-01-02")
 
 // SchemaVersion is a version string in the format X.Y.Z
-#SchemaVersion: =~"^[1-9]+\\.[0-9]+\\.[0-9]+$"
+#SchemaVersion: =~"^(0|[1-9][0-9]*)\\.[0-9]+\\.[0-9]+$"
 
 // Assessment represents the results of a security assessment, including comments, evidence, and date.
 #Assessment: {
