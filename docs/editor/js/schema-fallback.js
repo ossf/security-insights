@@ -34,7 +34,7 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
     "description": "SchemaVersion is a version string in the format X.Y.Z",
     "kind": "primitive",
     "type": "string",
-    "pattern": "^[1-9]+\\.[0-9]+\\.[0-9]+$"
+    "pattern": "^(0|[1-9][0-9]*)\\.[0-9]+\\.[0-9]+$"
   },
   "#Assessment": {
     "name": "#Assessment",
