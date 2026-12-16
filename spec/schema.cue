@@ -119,9 +119,10 @@ import (
 		project!: #Project
 	}
 
-	// A child file that inherits project information must describe its repository.
+	// A child file that inherits project information must describe its repository, and must not carry its own project.
 	if header["project-si-source"] != _|_ {
 		repository!: #Repository
+		project?:    _|_
 	}
 }
 

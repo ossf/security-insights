@@ -82,3 +82,8 @@ test('project: a child file with header.project-si-source may omit it', () => {
   const result = vet(childExample);
   assert.equal(result.status, 0, result.stderr);
 });
+
+test('project: a child file with header.project-si-source must not include it', () => {
+  const result = vet({ ...childExample, project: example.project });
+  assert.notEqual(result.status, 0);
+});
