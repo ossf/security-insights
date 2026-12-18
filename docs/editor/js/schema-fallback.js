@@ -36,6 +36,13 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
     "type": "string",
     "pattern": "^[1-9]+\\.[0-9]+\\.[0-9]+$"
   },
+  "#EntityIdentifier": {
+    "name": "#EntityIdentifier",
+    "description": "EntityIdentifier is an identifier for a legal entity, written as scheme:value, such as LEI:XXXXXXXXXXXXXXXXXXXX",
+    "kind": "primitive",
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9-]*:[^\\s]+$"
+  },
   "#Assessment": {
     "name": "#Assessment",
     "description": "Assessment represents the results of a security assessment, including comments, evidence, and date.",
@@ -187,6 +194,62 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
         "description": "Instructions or information about the link.",
         "kind": "primitive",
         "type": "string"
+      }
+    }
+  },
+  "#Steward": {
+    "name": "#Steward",
+    "description": "Steward describes an organization that provides sustained support for the development of this project as free and open-source software, as defined by the Cyber Resilience Act, Article 3(14). Naming a steward here records which steward the project works with; it does not make the organization a steward. The fields are provided by the author of this file for convenience and are not authoritative.",
+    "kind": "struct",
+    "fields": {
+      "uri": {
+        "name": "uri",
+        "optional": false,
+        "description": "A link to the steward, such as its website.",
+        "kind": "primitive",
+        "type": "string"
+      },
+      "comment": {
+        "name": "comment",
+        "optional": false,
+        "description": "Information about the relationship between this project and its steward.",
+        "kind": "primitive",
+        "type": "string"
+      },
+      "identifier": {
+        "name": "identifier",
+        "optional": true,
+        "description": "A stable identifier for the steward's legal entity, written as `scheme:value`. Preferred: a Legal Entity Identifier (ISO 17442), written as `LEI:` followed by the 20-character code. Alternatives: an EU VAT number or a national business register ID.",
+        "kind": "reference",
+        "ref": "#EntityIdentifier"
+      },
+      "declaration": {
+        "name": "declaration",
+        "optional": true,
+        "description": "URL of the steward's own published statement of the support it provides to this project, such as hosting infrastructure or contributing to development. The statement is the steward's to make; this field links to it.",
+        "kind": "reference",
+        "ref": "#URL"
+      },
+      "cybersecurity-policy": {
+        "name": "cybersecurity-policy",
+        "optional": true,
+        "description": "URL of the steward's cybersecurity policy under Cyber Resilience Act Article 24(1). This is separate from `project.vulnerability-reporting.policy`, which says how to report a vulnerability to the project. Several projects may link to the same policy.",
+        "kind": "reference",
+        "ref": "#URL"
+      },
+      "csirt": {
+        "name": "csirt",
+        "optional": true,
+        "description": "The CSIRT designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the CSIRT is not known.",
+        "kind": "reference",
+        "ref": "#Link"
+      },
+      "market-surveillance-authority": {
+        "name": "market-surveillance-authority",
+        "optional": true,
+        "description": "The market surveillance authority the steward cooperates with under Cyber Resilience Act Article 24(2). Link to the authority's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the authority is not known.",
+        "kind": "reference",
+        "ref": "#Link"
       }
     }
   },
@@ -467,7 +530,7 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
         "optional": true,
         "description": "An organization that provides sustained support for the development of this project as free and open-source software — a \"steward\" as defined by the [European Union Cyber Resilience Act, Article 3](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng#art_3).",
         "kind": "reference",
-        "ref": "#Link"
+        "ref": "#Steward"
       },
       "administrators": {
         "name": "administrators",
