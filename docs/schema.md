@@ -182,7 +182,7 @@ A path to the project’s landing page. This may be a project website, a version
 
 A URL pointing to a roadmap or schedule for planned features and releases.
 
-`steward` **[Link](#link)**
+`steward` **[Steward](#steward)**
 
 An organization that provides sustained support for the development of this project as free and open-source software — a "steward" as defined by the [European Union Cyber Resilience Act, Article 3](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng#art_3).
 
@@ -422,6 +422,38 @@ Results of security scans run in the continuous integration process.
 
 Results of security scans run in the build and release process.
 
+## #Steward
+
+Steward describes an organization that provides sustained support for the development of this project as free and open-source software, as defined by the Cyber Resilience Act, Article 3(14). Naming a steward here records which steward the project works with; it does not make the organization a steward. The fields are provided by the author of this file for convenience and are not authoritative.
+
+`comment` **string** _Required_
+
+Information about the relationship between this project and its steward.
+
+`uri` **string** _Required_
+
+A link to the steward, such as its website.
+
+`csirt` **[Link](#link)**
+
+The CSIRT designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the CSIRT is not known.
+
+`cybersecurity-policy` **[URL](#url)**
+
+URL of the steward's cybersecurity policy under Cyber Resilience Act Article 24(1). This is separate from `project.vulnerability-reporting.policy`, which says how to report a vulnerability to the project. Several projects may link to the same policy.
+
+`declaration` **[URL](#url)**
+
+URL of the steward's own published statement of the support it provides to this project, such as hosting infrastructure or contributing to development. The statement is the steward's to make; this field links to it.
+
+`identifier` **[EntityIdentifier](#entityidentifier)**
+
+A stable identifier for the steward's legal entity, written as `scheme:value`. Preferred: a Legal Entity Identifier (ISO 17442), written as `LEI:` followed by the 20-character code. Alternatives: an EU VAT number or a national business register ID.
+
+`market-surveillance-authority` **[Link](#link)**
+
+The market surveillance authority the steward cooperates with under Cyber Resilience Act Article 24(2). Link to the authority's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the authority is not known.
+
 ## #VulnerabilityReporting
 
 VulnerabilityReporting describes how security vulnerabilities can be reported and how they are handled by the project.
@@ -486,6 +518,15 @@ Email is a valid email address
 
 ---
 
+### `EntityIdentifier`
+
+EntityIdentifier is an identifier for a legal entity, written as scheme:value, such as LEI:XXXXXXXXXXXXXXXXXXXX
+
+- **Type**: `string`
+- **Value**: `^[A-Za-z][A-Za-z0-9-]*:[^\s]+$`
+
+---
+
 ### `SchemaVersion`
 
 SchemaVersion is a version string in the format X.Y.Z
@@ -510,6 +551,7 @@ URL is a web URL beginning with http:// or https://
 [Contact]: #contact
 [Date]: #date
 [Email]: #email
+[EntityIdentifier]: #entityidentifier
 [Header]: #header
 [License]: #license
 [Link]: #link
@@ -524,5 +566,6 @@ URL is a web URL beginning with http:// or https://
 [SecurityTool]: #securitytool
 [SecurityToolIntegration]: #securitytoolintegration
 [SecurityToolResults]: #securitytoolresults
+[Steward]: #steward
 [URL]: #url
 [VulnerabilityReporting]: #vulnerabilityreporting
