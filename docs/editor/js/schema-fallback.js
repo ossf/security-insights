@@ -199,7 +199,7 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
   },
   "#Steward": {
     "name": "#Steward",
-    "description": "Steward describes an organization that provides sustained support for the development of this project as free and open-source software, as defined by the Cyber Resilience Act, Article 3(14). Naming a steward here records which steward the project works with; it does not make the organization a steward. The fields are provided by the author of this file for convenience and are not authoritative.",
+    "description": "Steward describes an organization that provides sustained support for the development of this project. While useful for any context, this fits the definition provided by the Cyber Resilience Act, Article 3(14). Naming a steward here records which steward the project works with; it does not by itself assign responsibility to the named entity. The fields are provided by the author of this file for convenience and are not authoritative.",
     "kind": "struct",
     "fields": {
       "uri": {
@@ -240,7 +240,7 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
       "csirt": {
         "name": "csirt",
         "optional": true,
-        "description": "The CSIRT designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the CSIRT is not known.",
+        "description": "The Computer Security Incident Response Team (CSIRT) designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the CSIRT is not known.",
         "kind": "reference",
         "ref": "#Link"
       },

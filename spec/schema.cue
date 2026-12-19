@@ -92,7 +92,7 @@ import (
 	comment: string
 }
 
-// Steward describes an organization that provides sustained support for the development of this project as free and open-source software, as defined by the Cyber Resilience Act, Article 3(14). Naming a steward here records which steward the project works with; it does not make the organization a steward. The fields are provided by the author of this file for convenience and are not authoritative.
+// Steward describes an organization that provides sustained support for the development of this project. While useful for any context, this fits the definition provided by the Cyber Resilience Act, Article 3(14). Naming a steward here records which steward the project works with; it does not by itself assign responsibility to the named entity. The fields are provided by the author of this file for convenience and are not authoritative.
 #Steward: {
 
 	// A link to the steward, such as its website.
@@ -110,7 +110,7 @@ import (
 	// URL of the steward's cybersecurity policy under Cyber Resilience Act Article 24(1). This is separate from `project.vulnerability-reporting.policy`, which says how to report a vulnerability to the project. Several projects may link to the same policy.
 	"cybersecurity-policy"?: #URL @go(CybersecurityPolicy,type=*URL)
 
-	// The CSIRT designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the CSIRT is not known.
+	// The Computer Security Incident Response Team (CSIRT) designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the CSIRT is not known.
 	csirt?: #Link @go(CSIRT,type=*Link)
 
 	// The market surveillance authority the steward cooperates with under Cyber Resilience Act Article 24(2). Link to the authority's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the authority is not known.
