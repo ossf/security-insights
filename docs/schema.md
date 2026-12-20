@@ -436,7 +436,7 @@ A link to the steward, such as its website.
 
 `csirt` **[Link](#link)**
 
-The CSIRT designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the CSIRT is not known.
+The Computer Security Incident Response Team (CSIRT) designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the CSIRT is not known.
 
 `cybersecurity-policy` **[URL](#url)**
 
