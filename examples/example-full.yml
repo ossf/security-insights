@@ -18,6 +18,15 @@ project:
     uri: https://example.com
     comment: |
       Some description of the relationship between this project and its steward.
+    identifier: LEI:XXXXXXXXXXXXXXXXXXXX
+    declaration: https://example.com/steward/declaration.html
+    cybersecurity-policy: https://example.com/steward/cybersecurity-policy.html
+    csirt:
+      uri: https://csirt.example.com
+      comment: The CSIRT designated as coordinator in the country of the steward's main establishment.
+    market-surveillance-authority:
+      uri: https://msa.example.com
+      comment: The market surveillance authority for the steward's main establishment.
   administrators:
     - name: Joe Dohn
       affiliation: Foo
