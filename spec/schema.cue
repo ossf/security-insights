@@ -375,7 +375,7 @@ import (
 	license?: #License @go(License,type=*License)
 	// List of attestations for the repository’s releases.
 	attestations?: [...#Attestation]
-	// Machine-readable documents stating which releases of this repository's components are supported and until when, one entry per document, such as a Common Lifecycle Enumeration (CLE, ECMA-428) document. Complements the prose `project.documentation.support-policy`. Set `purl` on each entry when the repository releases more than one component. This records the project's own published lifecycle; it is not a Cyber Resilience Act support period, which is declared by a manufacturer.
+	// Machine-readable documents stating lifecycle milestones for the releases of this repository's components, such as end of support, end of security support and end of life, one entry per document. For example, a Common Lifecycle Enumeration (CLE, ECMA-428) document. Complements the prose `project.documentation.support-policy`. Set `purl` on each entry when the repository releases more than one component. This records the project's own published lifecycle; it is not by itself a Cyber Resilience Act support period, which is declared by a manufacturer.
 	lifecycle?: [...#DocumentReference] @go(Lifecycle)
 }
 
