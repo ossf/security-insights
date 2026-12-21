@@ -18,8 +18,27 @@ import (
 // SchemaVersion is a version string in the format X.Y.Z
 #SchemaVersion: =~"^[1-9]+\\.[0-9]+\\.[0-9]+$"
 
+// PackageURL is a Package URL (PURL, ECMA-427) without a version, such as pkg:npm/foobar
+#PackageURL: =~"^pkg:[A-Za-z][A-Za-z0-9.+-]*/[^@\\s]+$"
+
 // EntityIdentifier is an identifier for a legal entity, written as scheme:value, such as LEI:XXXXXXXXXXXXXXXXXXXX
 #EntityIdentifier: =~"^[A-Za-z][A-Za-z0-9-]*:[^\\s]+$"
+
+// DocumentReference points to a machine-readable document published outside this file, such as a release lifecycle document or a security advisory feed, and names its format. The linked document is authoritative; where it disagrees with this entry, the document prevails.
+#DocumentReference: {
+
+	// A URI identifying the document format, such as the versioned schema URI of the format. Example: `https://tc54.org/schemas/cle/cle-1.0.0.schema.json`
+	"predicate-uri": string @go(PredicateURI)
+
+	// A web location where the document can be found.
+	location: #URL
+
+	// The Package URL (PURL, ECMA-427) of the component the document covers, without a version. Recommended when the document covers a single component and more than one component is released; omit it when the document identifies its components itself.
+	purl?: #PackageURL @go(PURL,type=*PackageURL)
+
+	// Additional context about the document.
+	comment?: string @go(Comment,type=*string)
+}
 
 // Assessment represents the results of a security assessment, including comments, evidence, and date.
 #Assessment: {
@@ -228,6 +247,9 @@ import (
 
 	// A list of issues or components not covered by the vulnerability reporting process.
 	"out-of-scope"?: [...string] @go(OutOfScope)
+
+	// Machine-readable security advisories published by the project, one entry per feed, such as CSAF provider metadata or an OSV feed. A feed may include VEX statements on whether releases are affected.
+	advisories?: [...#DocumentReference] @go(Advisories)
 }
 
 // Project describes the overall project, including basic info, documentation links, repositories, vulnerability reporting, and security details.
@@ -353,6 +375,8 @@ import (
 	license?: #License @go(License,type=*License)
 	// List of attestations for the repository’s releases.
 	attestations?: [...#Attestation]
+	// Machine-readable documents stating which releases are supported and until when, one entry per document, such as a Common Lifecycle Enumeration (CLE, ECMA-428) document. This records the project's own published lifecycle; it is not a Cyber Resilience Act support period, which is declared by a manufacturer.
+	lifecycle?: [...#DocumentReference] @go(Lifecycle)
 }
 
 // The Repository object specifies repository-related configurations, including status, policies, team members, documentation, license, releases, and security posture.

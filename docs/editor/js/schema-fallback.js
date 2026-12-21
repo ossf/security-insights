@@ -36,12 +36,54 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
     "type": "string",
     "pattern": "^[1-9]+\\.[0-9]+\\.[0-9]+$"
   },
+  "#PackageURL": {
+    "name": "#PackageURL",
+    "description": "PackageURL is a Package URL (PURL, ECMA-427) without a version, such as pkg:npm/foobar",
+    "kind": "primitive",
+    "type": "string",
+    "pattern": "^pkg:[A-Za-z][A-Za-z0-9.+-]*/[^@\\s]+$"
+  },
   "#EntityIdentifier": {
     "name": "#EntityIdentifier",
     "description": "EntityIdentifier is an identifier for a legal entity, written as scheme:value, such as LEI:XXXXXXXXXXXXXXXXXXXX",
     "kind": "primitive",
     "type": "string",
     "pattern": "^[A-Za-z][A-Za-z0-9-]*:[^\\s]+$"
+  },
+  "#DocumentReference": {
+    "name": "#DocumentReference",
+    "description": "DocumentReference points to a machine-readable document published outside this file, such as a release lifecycle document or a security advisory feed, and names its format. The linked document is authoritative; where it disagrees with this entry, the document prevails.",
+    "kind": "struct",
+    "fields": {
+      "predicate-uri": {
+        "name": "predicate-uri",
+        "optional": false,
+        "description": "A URI identifying the document format, such as the versioned schema URI of the format. Example: `https://tc54.org/schemas/cle/cle-1.0.0.schema.json`",
+        "kind": "primitive",
+        "type": "string"
+      },
+      "location": {
+        "name": "location",
+        "optional": false,
+        "description": "A web location where the document can be found.",
+        "kind": "reference",
+        "ref": "#URL"
+      },
+      "purl": {
+        "name": "purl",
+        "optional": true,
+        "description": "The Package URL (PURL, ECMA-427) of the component the document covers, without a version. Recommended when the document covers a single component and more than one component is released; omit it when the document identifies its components itself.",
+        "kind": "reference",
+        "ref": "#PackageURL"
+      },
+      "comment": {
+        "name": "comment",
+        "optional": true,
+        "description": "Additional context about the document.",
+        "kind": "primitive",
+        "type": "string"
+      }
+    }
   },
   "#Assessment": {
     "name": "#Assessment",
@@ -489,6 +531,17 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
           "type": "string"
         },
         "minItems": 0
+      },
+      "advisories": {
+        "name": "advisories",
+        "optional": true,
+        "description": "Machine-readable security advisories published by the project, one entry per feed, such as CSAF provider metadata or an OSV feed. A feed may include VEX statements on whether releases are affected.",
+        "kind": "array",
+        "itemType": {
+          "kind": "reference",
+          "ref": "#DocumentReference"
+        },
+        "minItems": 0
       }
     }
   },
@@ -848,6 +901,17 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
         "itemType": {
           "kind": "reference",
           "ref": "#Attestation"
+        },
+        "minItems": 0
+      },
+      "lifecycle": {
+        "name": "lifecycle",
+        "optional": true,
+        "description": "Machine-readable documents stating which releases are supported and until when, one entry per document, such as a Common Lifecycle Enumeration (CLE, ECMA-428) document. This records the project's own published lifecycle; it is not a Cyber Resilience Act support period, which is declared by a manufacturer.",
+        "kind": "array",
+        "itemType": {
+          "kind": "reference",
+          "ref": "#DocumentReference"
         },
         "minItems": 0
       }

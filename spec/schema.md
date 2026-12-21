@@ -87,6 +87,26 @@ A preferred email address to reach the contact.
 
 A social media handle or profile for the contact.
 
+## #DocumentReference
+
+DocumentReference points to a machine-readable document published outside this file, such as a release lifecycle document or a security advisory feed, and names its format. The linked document is authoritative; where it disagrees with this entry, the document prevails.
+
+`location` **[URL](#url)** _Required_
+
+A web location where the document can be found.
+
+`predicate-uri` **string** _Required_
+
+A URI identifying the document format, such as the versioned schema URI of the format. Example: `https://tc54.org/schemas/cle/cle-1.0.0.schema.json`
+
+`comment` **string**
+
+Additional context about the document.
+
+`purl` **[PackageURL](#packageurl)**
+
+The Package URL (PURL, ECMA-427) of the component the document covers, without a version. Recommended when the document covers a single component and more than one component is released; omit it when the document identifies its components itself.
+
 ## #Header
 
 The Header object captures high-level metadata about the schema.
@@ -250,6 +270,10 @@ A URL to the repository’s release changelog. The URL value should include plac
 `license` **[License](#license)**
 
 Describes the license details specifically for releases. This should be used when the release license differs from the repository license.
+
+`lifecycle` **array[[DocumentReference](#documentreference)]**
+
+Machine-readable documents stating which releases are supported and until when, one entry per document, such as a Common Lifecycle Enumeration (CLE, ECMA-428) document. This records the project's own published lifecycle; it is not a Cyber Resilience Act support period, which is declared by a manufacturer.
 
 ## #Repository
 
@@ -459,6 +483,10 @@ Specifies whether a bug bounty program is offered.
 
 Indicates whether this project currently accepts vulnerability reports.
 
+`advisories` **array[[DocumentReference](#documentreference)]**
+
+Machine-readable security advisories published by the project, one entry per feed, such as CSAF provider metadata or an OSV feed. A feed may include VEX statements on whether releases are affected.
+
 `bug-bounty-program` **[URL](#url)**
 
 Path to a page providing details about any bug bounty program.
@@ -520,6 +548,15 @@ EntityIdentifier is an identifier for a legal entity, written as scheme:value, s
 
 ---
 
+### `PackageURL`
+
+PackageURL is a Package URL (PURL, ECMA-427) without a version, such as pkg:npm/foobar
+
+- **Type**: `string`
+- **Value**: `^pkg:[A-Za-z][A-Za-z0-9.+-]*/[^@\s]+$`
+
+---
+
 ### `SchemaVersion`
 
 SchemaVersion is a version string in the format X.Y.Z
@@ -543,11 +580,13 @@ URL is a web URL beginning with http:// or https://
 [Attestation]: #attestation
 [Contact]: #contact
 [Date]: #date
+[DocumentReference]: #documentreference
 [Email]: #email
 [EntityIdentifier]: #entityidentifier
 [Header]: #header
 [License]: #license
 [Link]: #link
+[PackageURL]: #packageurl
 [Project]: #project
 [ProjectDocumentation]: #projectdocumentation
 [ProjectRepository]: #projectrepository
