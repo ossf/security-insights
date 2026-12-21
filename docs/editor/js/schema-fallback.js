@@ -907,7 +907,7 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
       "lifecycle": {
         "name": "lifecycle",
         "optional": true,
-        "description": "Machine-readable documents stating which releases are supported and until when, one entry per document, such as a Common Lifecycle Enumeration (CLE, ECMA-428) document. This records the project's own published lifecycle; it is not a Cyber Resilience Act support period, which is declared by a manufacturer.",
+        "description": "Machine-readable documents stating which releases of this repository's components are supported and until when, one entry per document, such as a Common Lifecycle Enumeration (CLE, ECMA-428) document. Complements the prose `project.documentation.support-policy`. Set `purl` on each entry when the repository releases more than one component. This records the project's own published lifecycle; it is not a Cyber Resilience Act support period, which is declared by a manufacturer.",
         "kind": "array",
         "itemType": {
           "kind": "reference",
@@ -925,7 +925,7 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
       "status": {
         "name": "status",
         "optional": false,
-        "description": "Indicates the repository’s current [Repo Status](https://repostatus.org).",
+        "description": "Indicates the repository’s current [Repo Status](https://repostatus.org): the development status of this repository's codebase. It does not say whether released artifacts are supported; see `release.lifecycle`.",
         "kind": "enum",
         "values": [
           "active",

@@ -375,14 +375,14 @@ import (
 	license?: #License @go(License,type=*License)
 	// List of attestations for the repository’s releases.
 	attestations?: [...#Attestation]
-	// Machine-readable documents stating which releases are supported and until when, one entry per document, such as a Common Lifecycle Enumeration (CLE, ECMA-428) document. This records the project's own published lifecycle; it is not a Cyber Resilience Act support period, which is declared by a manufacturer.
+	// Machine-readable documents stating which releases of this repository's components are supported and until when, one entry per document, such as a Common Lifecycle Enumeration (CLE, ECMA-428) document. Complements the prose `project.documentation.support-policy`. Set `purl` on each entry when the repository releases more than one component. This records the project's own published lifecycle; it is not a Cyber Resilience Act support period, which is declared by a manufacturer.
 	lifecycle?: [...#DocumentReference] @go(Lifecycle)
 }
 
 // The Repository object specifies repository-related configurations, including status, policies, team members, documentation, license, releases, and security posture.
 #Repository: {
 
-	// Indicates the repository’s current [Repo Status](https://repostatus.org).
+	// Indicates the repository’s current [Repo Status](https://repostatus.org): the development status of this repository's codebase. It does not say whether released artifacts are supported; see `release.lifecycle`.
 	status: "active" | "abandoned" | "concept" | "inactive" | "moved" | "suspended" | "unsupported" | "WIP"
 
 	// The main URL for this repository.
