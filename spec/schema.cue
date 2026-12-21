@@ -16,7 +16,7 @@ import (
 #Date: time.Format("2006-01-02")
 
 // SchemaVersion is a version string in the format X.Y.Z
-#SchemaVersion: =~"^[1-9]+\\.[0-9]+\\.[0-9]+$"
+#SchemaVersion: =~"^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
 
 // EntityIdentifier is an identifier for a legal entity, written as scheme:value, such as LEI:XXXXXXXXXXXXXXXXXXXX
 #EntityIdentifier: =~"^[A-Za-z][A-Za-z0-9-]*:[^\\s]+$"

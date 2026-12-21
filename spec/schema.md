@@ -525,7 +525,7 @@ EntityIdentifier is an identifier for a legal entity, written as scheme:value, s
 SchemaVersion is a version string in the format X.Y.Z
 
 - **Type**: `string`
-- **Value**: `^[1-9]+\.[0-9]+\.[0-9]+$`
+- **Value**: `^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$`
 
 ---
 
