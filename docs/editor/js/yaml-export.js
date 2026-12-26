@@ -475,7 +475,7 @@ const YamlExport = (function () {
         if (!regex.test(value)) {
           if (typeDef.pattern.includes('https?')) {
             errors.push({ path, message: 'Must be a valid URL (http:// or https://)' });
-          } else if (typeDef.pattern.includes('@')) {
+          } else if (typeDef.name === '#Email') {
             errors.push({ path, message: 'Must be a valid email address' });
           } else {
             errors.push({ path, message: 'Value does not match the required pattern' });

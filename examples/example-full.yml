@@ -65,6 +65,12 @@ project:
       - other
     pgp-key: |
       your-key-here
+    advisories:
+      - predicate-uri: https://docs.oasis-open.org/csaf/csaf/v2.0/provider_json_schema.json
+        location: https://example.com/.well-known/csaf/provider-metadata.json
+      - predicate-uri: https://raw.githubusercontent.com/ossf/osv-schema/main/validation/schema.json
+        location: https://example.com/advisories/all.json
+        comment: Index of OSV record IDs; each record is at /advisories/{id}.json.
     comment: |
       Lorum ipsum...
 
@@ -111,6 +117,10 @@ repository:
         location: https://example.com/test-results#{version}
         predicate-uri: https://slsa.dev/test_results/{version}
         comment: Results from SCA scan for a specific version
+    lifecycle:
+      - purl: pkg:npm/foobar
+        predicate-uri: https://tc54.org/schemas/cle/cle-1.0.0.schema.json
+        location: https://example.com/releases/foobar/cle.json
     distribution-points:
       - uri:  https://example.com/foo
         comment: GitHub Release Page
