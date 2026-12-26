@@ -535,7 +535,7 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
       "advisories": {
         "name": "advisories",
         "optional": true,
-        "description": "Machine-readable security advisories published by the project, one entry per feed, such as CSAF provider metadata or an OSV feed. A feed may include VEX statements on whether releases are affected. `#DocumentReference.location` in CSAF feeds is the provider metadata document; for OSV feeds it should be a listing of the records, such as a Git repository or an index of record IDs.",
+        "description": "Machine-readable security advisories published by the project, one entry per feed, such as CSAF provider metadata or an OSV feed. A feed may include VEX statements on whether releases are affected. `location` for CSAF feeds is the provider metadata document; for OSV feeds it should be a listing of the records, such as a Git repository or an index of record IDs.",
         "kind": "array",
         "itemType": {
           "kind": "reference",
@@ -907,7 +907,7 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
       "lifecycle": {
         "name": "lifecycle",
         "optional": true,
-        "description": "Machine-readable documents stating lifecycle milestones for the releases of this repository's components, such as end of support, end of security support and end of life, one entry per document. For example, a Common Lifecycle Enumeration (CLE, ECMA-428) document. Complements the prose `project.documentation.support-policy`. Set `#DocumentReference.purl` on each entry that covers a single component when the repository releases more than one component. This records the project's own published lifecycle; it is not by itself a Cyber Resilience Act support period, which is declared by a manufacturer.",
+        "description": "Machine-readable documents stating lifecycle milestones for the releases of this repository's components, such as end of support, end of security support and end of life, one entry per document. For example, a Common Lifecycle Enumeration (CLE, ECMA-428) document. Complements the prose `project.documentation.support-policy`. Set `purl` on each entry that covers a single component when the repository releases more than one component. This records the project's own published lifecycle; it is not by itself a Cyber Resilience Act support period, which is declared by a manufacturer.",
         "kind": "array",
         "itemType": {
           "kind": "reference",
