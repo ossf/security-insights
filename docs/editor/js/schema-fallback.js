@@ -402,7 +402,7 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
   },
   "#ProjectDocumentation": {
     "name": "#ProjectDocumentation",
-    "description": "ProjectDocumentation contains links to various documents related to the project, including detailed guides, code of conduct, quickstart guides, release processes, support policies, and signature verification.",
+    "description": "ProjectDocumentation contains links to various documents related to the project, including design documents, detailed guides, code of conduct, AI contribution policy, quickstart guides, release processes, support policies, and signature verification.",
     "kind": "struct",
     "fields": {
       "design": {
@@ -423,6 +423,13 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
         "name": "code-of-conduct",
         "optional": true,
         "description": "URL to the document outlining contributor and user conduct guidelines.",
+        "kind": "reference",
+        "ref": "#URL"
+      },
+      "ai-contribution-policy": {
+        "name": "ai-contribution-policy",
+        "optional": true,
+        "description": "URL to the project's policy on the use of AI in contributions.",
         "kind": "reference",
         "ref": "#URL"
       },

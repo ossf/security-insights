@@ -201,7 +201,11 @@ An organization that provides sustained support for the development of this proj
 
 ## #ProjectDocumentation
 
-ProjectDocumentation contains links to various documents related to the project, including detailed guides, code of conduct, quickstart guides, release processes, support policies, and signature verification.
+ProjectDocumentation contains links to various documents related to the project, including design documents, detailed guides, code of conduct, AI contribution policy, quickstart guides, release processes, support policies, and signature verification.
+
+`ai-contribution-policy` **[URL](#url)**
+
+URL to the project's policy on the use of AI in contributions.
 
 `code-of-conduct` **[URL](#url)**
 

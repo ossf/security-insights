@@ -195,7 +195,7 @@ import (
 	"project-si-source"?: #URL @go(ProjectSISource,type=*URL)
 }
 
-// ProjectDocumentation contains links to various documents related to the project, including detailed guides, code of conduct, quickstart guides, release processes, support policies, and signature verification.
+// ProjectDocumentation contains links to various documents related to the project, including design documents, detailed guides, code of conduct, AI contribution policy, quickstart guides, release processes, support policies, and signature verification.
 #ProjectDocumentation: {
 	// URL to design documentation for this project.
 	design?: #URL @go(Design,type=*URL)
@@ -205,6 +205,9 @@ import (
 
 	// URL to the document outlining contributor and user conduct guidelines.
 	"code-of-conduct"?: #URL @go(CodeOfConduct,type=*URL)
+
+	// URL to the project's policy on the use of AI in contributions.
+	"ai-contribution-policy"?: #URL @go(AIContributionPolicy,type=*URL)
 
 	// URL to a concise guide to basic functionality for new users.
 	"quickstart-guide"?: #URL @go(QuickstartGuide,type=*URL)
