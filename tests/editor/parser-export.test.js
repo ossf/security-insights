@@ -233,6 +233,20 @@ test('dates, strings, patterns, and invalid schema regexes are validated', () =>
   ));
 });
 
+test('a bad purl is not reported as an email address', () => {
+  const data = readExample('example-full.yml');
+  data.repository.release.lifecycle[0].purl = 'pkg:npm/foobar@1.2.3';
+  const messages = errorsFor(data).map(error => error.message);
+  assert.ok(messages.includes('Value does not match the required pattern'));
+  assert.ok(!messages.includes('Must be a valid email address'));
+});
+
+test('a bad email is still reported as an email address', () => {
+  const data = readExample('example-full.yml');
+  data.project.administrators[0].email = 'not-an-email';
+  assert.ok(errorsFor(data).some(error => error.message === 'Must be a valid email address'));
+});
+
 test('ruleset disjunction validates each allowed array shape', () => {
   const data = readExample('example-full.yml');
   const rulesets = data.repository.security.tools[0].rulesets;
