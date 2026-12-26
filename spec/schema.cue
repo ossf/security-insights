@@ -33,7 +33,7 @@ import (
 	// A web location where the document can be found.
 	location: #URL
 
-	// The Package URL (PURL, ECMA-427) of the component the document covers, without a version. Recommended when the document covers a single component and more than one component is released; omit it when the document identifies its components itself.
+	// The Package URL (PURL, ECMA-427) of the component the document covers, without a version. Recommended when the document covers a single component and more than one component is released; omit it when the document identifies its components itself. To comply with purl, write any `@` in a name as `%40`, as in `pkg:npm/%40scope/name`.
 	purl?: #PackageURL @go(PURL,type=*PackageURL)
 
 	// Additional context about the document.
@@ -248,7 +248,7 @@ import (
 	// A list of issues or components not covered by the vulnerability reporting process.
 	"out-of-scope"?: [...string] @go(OutOfScope)
 
-	// Machine-readable security advisories published by the project, one entry per feed, such as CSAF provider metadata or an OSV feed. A feed may include VEX statements on whether releases are affected.
+	// Machine-readable security advisories published by the project, one entry per feed, such as CSAF provider metadata or an OSV feed. A feed may include VEX statements on whether releases are affected. `#DocumentReference.location` in CSAF feeds is the provider metadata document; for OSV feeds it should be a listing of the records, such as a Git repository or an index of record IDs.
 	advisories?: [...#DocumentReference] @go(Advisories)
 }
 
@@ -375,14 +375,14 @@ import (
 	license?: #License @go(License,type=*License)
 	// List of attestations for the repository’s releases.
 	attestations?: [...#Attestation]
-	// Machine-readable documents stating lifecycle milestones for the releases of this repository's components, such as end of support, end of security support and end of life, one entry per document. For example, a Common Lifecycle Enumeration (CLE, ECMA-428) document. Complements the prose `project.documentation.support-policy`. Set `purl` on each entry when the repository releases more than one component. This records the project's own published lifecycle; it is not by itself a Cyber Resilience Act support period, which is declared by a manufacturer.
+	// Machine-readable documents stating lifecycle milestones for the releases of this repository's components, such as end of support, end of security support and end of life, one entry per document. For example, a Common Lifecycle Enumeration (CLE, ECMA-428) document. Complements the prose `project.documentation.support-policy`. Set `#DocumentReference.purl` on each entry that covers a single component when the repository releases more than one component. This records the project's own published lifecycle; it is not by itself a Cyber Resilience Act support period, which is declared by a manufacturer.
 	lifecycle?: [...#DocumentReference] @go(Lifecycle)
 }
 
 // The Repository object specifies repository-related configurations, including status, policies, team members, documentation, license, releases, and security posture.
 #Repository: {
 
-	// Indicates the repository’s current [Repo Status](https://repostatus.org): the development status of this repository's codebase. It does not say whether released artifacts are supported; see `release.lifecycle`.
+	// Indicates the repository’s current [Repo Status](https://repostatus.org): the development status of this repository's codebase. For artifacts released by this repository, use `release.lifecycle` instead.
 	status: "active" | "abandoned" | "concept" | "inactive" | "moved" | "suspended" | "unsupported" | "WIP"
 
 	// The main URL for this repository.
