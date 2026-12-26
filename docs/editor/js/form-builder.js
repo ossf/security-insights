@@ -282,7 +282,7 @@ const FormBuilder = (function () {
 
     if (resolvedType.type === 'date') {
       inputType = 'date';
-    } else if (pattern && pattern.includes('@')) {
+    } else if (resolvedType.name === '#Email') {
       inputType = 'email';
       placeholder = 'email@example.com';
     } else if (pattern && pattern.includes('https?')) {
