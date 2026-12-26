@@ -72,6 +72,25 @@ import (
 	comment?: string @go(Comment,type=*string)
 }
 
+// ReleaseAttestation is an `Attestation` produced for each release. It has the same fields, plus `purl`, and its `location` may include the placeholder `{version}`, as described on `ReleaseDetails`.
+#ReleaseAttestation: {
+
+	// The name or identifier of the attestation.
+	name: string
+
+	// A web location where the attestation can be found. It may include the placeholder `{version}`, as described on `ReleaseDetails`.
+	location: #URL
+
+	// A URI identifying the attestation’s predicate type. Example: `https://slsa.dev/provenance/v1`
+	"predicate-uri": string @go(PredicateURI)
+
+	// The Package URL (PURL, ECMA-427) of the component the attestation covers, without a version. It tells a consumer which component's version replaces `{version}` in `location` before anything is fetched; the attestation itself names its artifacts in its `subject`. Recommended when more than one component is released. To comply with purl, write any `@` in a name as `%40`, as in `pkg:npm/%40scope/name`.
+	purl?: #PackageURL @go(PURL,type=*PackageURL)
+
+	// Additional context or instructions for using the attestation.
+	comment?: string @go(Comment,type=*string)
+}
+
 // Contact represents a person or entity responsible for the project, including their name, affiliation, and contact details.
 #Contact: {
 
@@ -306,8 +325,8 @@ import (
 	// Results of security scans run in the continuous integration process.
 	ci?: #Attestation @go(CI,type=*Attestation)
 
-	// Results of security scans run in the build and release process.
-	release?: #Attestation @go(Release,type=*Attestation)
+	// Results of security scans run in the build and release process. Its `location` may include the placeholder `{version}`, as described on `ReleaseDetails`.
+	release?: #ReleaseAttestation @go(Release,type=*ReleaseAttestation)
 }
 
 // SecurityTool describes a security-related tool used in the repository, including its name, type, version, rulesets, integration details, and results.
@@ -366,18 +385,18 @@ import (
 	"security-policy"?: #URL @go(SecurityPolicy,type=*URL)
 }
 
-// ReleaseDetails describes the release process for the repository, including automated pipelines, distribution points, changelogs, licenses, and attestations.
+// ReleaseDetails describes the release process for the repository, including automated pipelines, distribution points, changelogs, licenses, and attestations. The URLs in `changelog`, `license.url` and `attestations[].location`, and in `security.tools[].results.release.location`, may include the placeholder `{version}`. A consumer replaces it with the version of the release it is looking for, exactly as it appears in the component's Package URL (PURL), such as `1.2.3` for `pkg:npm/foobar@1.2.3` or `v1.2.3` for a Go module. Where more than one component is released, the version is that of the component named in the entry's `purl`. `{` and `}` are not valid in a URL (RFC 3986), so `{version}` is always the placeholder. No other placeholders are defined, and no other field takes one.
 #ReleaseDetails: {
 	// Indicates if the repository uses an automated release pipeline.
 	"automated-pipeline": bool @go(AutomatedPipeline)
 	// A list of 1 or more links describing where the repository’s releases are distributed. This may be the VCS releases page, a package manager, or other distribution points.
 	"distribution-points": [#Link, ...#Link] @go(DistributionPoints,type=[]Link)
-	// A URL to the repository’s release changelog. The URL value should include placeholders such as `{version}` if relevant.
+	// A URL to the repository’s release changelog. It may include the placeholder `{version}`.
 	changelog?: #URL @go(Changelog,type=*URL)
-	// Describes the license details specifically for releases. This should be used when the release license differs from the repository license.
+	// Describes the license details specifically for releases. This should be used when the release license differs from the repository license. Its `url` may include the placeholder `{version}`.
 	license?: #License @go(License,type=*License)
-	// List of attestations for the repository’s releases.
-	attestations?: [...#Attestation]
+	// List of attestations for the repository’s releases. Each `location` may include the placeholder `{version}`.
+	attestations?: [...#ReleaseAttestation]
 	// Machine-readable documents stating lifecycle milestones for the releases of this repository's components, such as end of support, end of security support and end of life, one entry per document. For example, a Common Lifecycle Enumeration (CLE, ECMA-428) document. Complements the prose `project.documentation.support-policy`. Set `purl` on each entry that covers a single component when the repository releases more than one component. This records the project's own published lifecycle; it is not by itself a Cyber Resilience Act support period, which is declared by a manufacturer.
 	lifecycle?: [...#DocumentReference] @go(Lifecycle)
 }
