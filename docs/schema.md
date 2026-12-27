@@ -280,7 +280,7 @@ Additional context or instructions for using the attestation.
 
 `purl` **[PackageURL](#packageurl)**
 
-The Package URL (PURL, ECMA-427) of the component the attestation covers, without a version. It tells a consumer which component's version replaces `{version}` in `location`, written as that component's PURL writes it, before anything is fetched; the attestation itself names its artifacts in its `subject`. Recommended when more than one component is released. To comply with purl, write any `@` in a name as `%40`, as in `pkg:npm/%40scope/name`.
+The Package URL (PURL, ECMA-427) of the component the attestation covers, without a version. A consumer needs it to fill in `{version}` in `location`: it says which component's release version to use, in the form described on `ReleaseDetails`. The attestation names its artifacts in its `subject`, but a consumer cannot read that until it has fetched the attestation. Recommended when more than one component is released. To comply with purl, write any `@` in a name as `%40`, as in `pkg:npm/%40scope/name`.
 
 ## #ReleaseDetails
 
