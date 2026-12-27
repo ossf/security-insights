@@ -80,7 +80,7 @@ jobs:
         run: make testschema
 
   compat:
-    name: Last release's examples still validate
+    name: Release compatibility check
     runs-on: ubuntu-latest
     permissions:
       contents: read # Clone the repository

@@ -19,6 +19,7 @@ lintyml:
 # Compatibility smoke test: the last release's example files must still validate.
 # It only covers what those examples use, so a pass does not prove compatibility.
 # Skipped when VERSION names a later major than the last release, where breaking changes are allowed.
+# Bump it as vX.0.0-dev until the release: the hosted editor reads VERSION from main.
 lintcompat:
 	@tag=$$(git tag -l 'v[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$$' | head -n1); \
 	if [ -z "$$tag" ]; then echo "ERROR: no release tag found. Run: git fetch --tags"; exit 1; fi; \
