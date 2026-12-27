@@ -104,12 +104,12 @@ repository:
       - name: Release VEX
         predicate-uri: https://intoto.VEX
         location: https://example.com/release/{version}#vex
-        comment: Replace {version} with the actual version number for the release you want VEX data for.
+        comment: Replace {version} with the version of the release you want VEX data for.
       - name: Release SBOM
         purl: pkg:npm/foobar
         predicate-uri: https://intoto.SPDX
         location: https://example.com/release/{version}#spdx
-        comment: Replace {version} with the actual version number for the release you want an SBOM for.
+        comment: Replace {version} with the version of the release you want an SBOM for.
       - name: Maintainer Identity VSA
         location: https://example.com/maintainer-identity
         predicate-uri: https://slsa.dev/verification_summary/v1
