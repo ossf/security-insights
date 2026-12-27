@@ -16,9 +16,10 @@ lintyml:
 	@echo "  >  Linting template-multi-repository-project.yml ..."
 	cue vet -d '#SecurityInsights' ./spec examples/example-multi-repository-project.yml
 
-# Backward-compatibility check: files written for the last release must still validate.
+# Compatibility smoke test: the last release's example files must still validate.
+# It only covers what those examples use, so a pass does not prove compatibility.
 lintcompat:
-	@tag=$$(git tag -l 'v[0-9]*' --sort=-v:refname | head -n1); \
+	@tag=$$(git tag -l 'v[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$$' | head -n1); \
 	if [ -z "$$tag" ]; then echo "ERROR: no release tag found. Run: git fetch --tags"; exit 1; fi; \
 	files=$$(git ls-tree -r --name-only "$$tag" examples/ | grep '\.yml$$'); \
 	if [ -z "$$files" ]; then echo "ERROR: no example files found in $$tag"; exit 1; fi; \
