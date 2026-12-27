@@ -18,9 +18,12 @@ lintyml:
 
 # Compatibility smoke test: the last release's example files must still validate.
 # It only covers what those examples use, so a pass does not prove compatibility.
+# Skipped when VERSION names a later major than the last release, where breaking changes are allowed.
 lintcompat:
 	@tag=$$(git tag -l 'v[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$$' | head -n1); \
 	if [ -z "$$tag" ]; then echo "ERROR: no release tag found. Run: git fetch --tags"; exit 1; fi; \
+	next=$$(sed 's/^v//; s/\..*//' VERSION); last=$$(echo "$$tag" | sed 's/^v//; s/\..*//'); \
+	if [ "$$next" -gt "$$last" ]; then echo "  >  Skipping: VERSION ($$(cat VERSION)) is a later major than $$tag, so breaking changes are allowed."; exit 0; fi; \
 	files=$$(git ls-tree -r --name-only "$$tag" examples/ | grep '\.yml$$'); \
 	if [ -z "$$files" ]; then echo "ERROR: no example files found in $$tag"; exit 1; fi; \
 	echo "  >  Validating example files from $$tag against the current schema ..."; \
