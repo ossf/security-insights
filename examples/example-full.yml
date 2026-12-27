@@ -102,6 +102,7 @@ repository:
     automated-pipeline: true
     attestations:
       - name: Release VEX
+        purl: pkg:npm/foobar
         predicate-uri: https://intoto.VEX
         location: https://example.com/release/{version}#vex
         comment: Replace {version} with the version of the release you want VEX data for.

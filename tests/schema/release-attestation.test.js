@@ -47,6 +47,12 @@ test('a purl with a version is rejected on a release attestation', () => {
   assert.match(result.stderr, /attestations\.0\.purl/);
 });
 
+test('a purl with a version is rejected on a release tool result', () => {
+  const result = vet((d) => { results(d).release.purl = 'pkg:npm/foobar@1.2.3'; });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /results\.release\.purl/);
+});
+
 for (const kind of ['adhoc', 'ci']) {
   test(`purl is rejected on ${kind} tool results`, () => {
     const result = vet((d) => { results(d)[kind].purl = 'pkg:npm/foobar'; });
