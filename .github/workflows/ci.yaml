@@ -78,3 +78,24 @@ jobs:
 
       - name: Test list constraints in the schema
         run: make testschema
+
+  compat:
+    name: Last release's examples still validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # Clone the repository
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # Release tags are needed to find the last release
+
+      - name: Setup Cue
+        uses: cue-lang/setup-cue@b0e30e540a2dae47304ebf16586a5b2db023b61c # v2.0.0
+
+      - name: Validate the last release's example files against the schema
+        run: make lintcompat

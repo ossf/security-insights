@@ -16,6 +16,20 @@ lintyml:
 	@echo "  >  Linting template-multi-repository-project.yml ..."
 	cue vet -d '#SecurityInsights' ./spec examples/example-multi-repository-project.yml
 
+# Backward-compatibility check: files written for the last release must still validate.
+lintcompat:
+	@tag=$$(git tag -l 'v[0-9]*' --sort=-v:refname | head -n1); \
+	if [ -z "$$tag" ]; then echo "ERROR: no release tag found. Run: git fetch --tags"; exit 1; fi; \
+	files=$$(git ls-tree -r --name-only "$$tag" examples/ | grep '\.yml$$'); \
+	if [ -z "$$files" ]; then echo "ERROR: no example files found in $$tag"; exit 1; fi; \
+	echo "  >  Validating example files from $$tag against the current schema ..."; \
+	fail=0; \
+	for f in $$files; do \
+		echo "  >  Linting $$tag:$$f ..."; \
+		git show "$$tag:$$f" | cue vet -d '#SecurityInsights' ./spec yaml: - || fail=1; \
+	done; \
+	exit $$fail
+
 cuegen:
 	@echo "  >  Generating types from cue schema ..."
 	@cue exp gengotypes spec/schema.cue
@@ -185,4 +199,4 @@ stop:
 		echo "  >  No process listening on port 4000."; \
 	fi
 
-.PHONY: lintcue lintyml cuegen genopenapi genindex generate-schema-fallback check-schema-fallback testeditor testschema gendocs genpdf start run stop
+.PHONY: lintcue lintyml lintcompat cuegen genopenapi genindex generate-schema-fallback check-schema-fallback testeditor testschema gendocs genpdf start run stop
