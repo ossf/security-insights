@@ -84,7 +84,7 @@ import (
 	// A URI identifying the attestation’s predicate type. Example: `https://slsa.dev/provenance/v1`
 	"predicate-uri": string @go(PredicateURI)
 
-	// The Package URL (PURL, ECMA-427) of the component the attestation covers, without a version. It tells a consumer which component's version replaces `{version}` in `location` before anything is fetched; the attestation itself names its artifacts in its `subject`. Recommended when more than one component is released. To comply with purl, write any `@` in a name as `%40`, as in `pkg:npm/%40scope/name`.
+	// The Package URL (PURL, ECMA-427) of the component the attestation covers, without a version. It tells a consumer which component's version replaces `{version}` in `location`, written as that component's PURL writes it, before anything is fetched; the attestation itself names its artifacts in its `subject`. Recommended when more than one component is released. To comply with purl, write any `@` in a name as `%40`, as in `pkg:npm/%40scope/name`.
 	purl?: #PackageURL @go(PURL,type=*PackageURL)
 
 	// Additional context or instructions for using the attestation.
@@ -385,7 +385,7 @@ import (
 	"security-policy"?: #URL @go(SecurityPolicy,type=*URL)
 }
 
-// ReleaseDetails describes the release process for the repository, including automated pipelines, distribution points, changelogs, licenses, and attestations. The URLs in `changelog`, `license.url` and `attestations[].location`, and in `security.tools[].results.release.location`, may include the placeholder `{version}`. A consumer replaces it with the version of the release it is looking for, exactly as it appears in the component's Package URL (PURL), such as `1.2.3` for `pkg:npm/foobar@1.2.3` or `v1.2.3` for a Go module. Where more than one component is released, the version is that of the component named in the entry's `purl`. `{` and `}` are not valid in a URL (RFC 3986), so `{version}` is always the placeholder. No other placeholders are defined, and no other field takes one.
+// ReleaseDetails describes the release process for the repository, including automated pipelines, distribution points, changelogs, licenses, and attestations. The URLs in `changelog`, `license.url` and `attestations[].location`, and in `repository.security.tools[].results.release.location`, may include the placeholder `{version}`. A consumer replaces it with the version of the release it is looking for. Where the entry has a `purl`, that is the version of the component it names, exactly as it appears in the component's Package URL (PURL), such as `1.2.3` for `pkg:npm/foobar@1.2.3` or `v1.2.3` for a Go module. Otherwise, as in `changelog` and `license.url`, it is the release version as the project publishes it. A repository that releases more than one component should set `purl` on each entry, and should use the placeholder in `changelog` and `license.url` only when its components share one version. `{` and `}` are not valid in a URL (RFC 3986), so in these fields `{version}` is always the placeholder. No other placeholders are defined, and no other field takes one.
 #ReleaseDetails: {
 	// Indicates if the repository uses an automated release pipeline.
 	"automated-pipeline": bool @go(AutomatedPipeline)
