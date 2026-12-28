@@ -2,7 +2,7 @@ lintcue:
 	@echo "  >  Linting CUE schema ..."
 	@cd spec
 	@cue vet ./spec --all-errors
-	@cue vet spec/schema.cue spec/gotypes/go_types.cue --all-errors
+	@cue vet -d '#SecurityInsightsType' spec/schema.cue spec/gotypes/go_types.cue examples/example-full.yml
 
 lintyml:
 	@echo "  >  Linting YAML files ..."
