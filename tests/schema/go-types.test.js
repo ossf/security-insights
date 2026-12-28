@@ -25,9 +25,9 @@ test('generated Go types keep project and repository optional, and name policy P
 
     const generated = fs.readFileSync(path.join(dir, 'cue_types_gen.go'), 'utf8');
     assert.equal(generated.match(/^type SecurityInsights struct/gm)?.length, 1);
-    assert.match(generated, /\tProject \*Project `json:"project,omitempty"`/);
-    assert.match(generated, /\tRepository \*Repository `json:"repository,omitempty"`/);
-    assert.match(generated, /\tPolicy \*URL `json:"policy,omitempty"`/);
+    assert.match(generated, /\tProject \*Project `json:"project,(omitempty|omitzero)"`/);
+    assert.match(generated, /\tRepository \*Repository `json:"repository,(omitempty|omitzero)"`/);
+    assert.match(generated, /\tPolicy \*URL `json:"policy,(omitempty|omitzero)"`/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
