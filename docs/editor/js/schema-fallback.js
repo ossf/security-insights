@@ -155,6 +155,48 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
       }
     }
   },
+  "#ReleaseAttestation": {
+    "name": "#ReleaseAttestation",
+    "description": "ReleaseAttestation is an `Attestation` produced for each release. It has the same fields, plus `purl`, and its `location` may include the placeholder `{version}`, as described on `ReleaseDetails`.",
+    "kind": "struct",
+    "fields": {
+      "name": {
+        "name": "name",
+        "optional": false,
+        "description": "The name or identifier of the attestation.",
+        "kind": "primitive",
+        "type": "string"
+      },
+      "location": {
+        "name": "location",
+        "optional": false,
+        "description": "A web location where the attestation can be found. It may include the placeholder `{version}`, as described on `ReleaseDetails`.",
+        "kind": "reference",
+        "ref": "#URL"
+      },
+      "predicate-uri": {
+        "name": "predicate-uri",
+        "optional": false,
+        "description": "A URI identifying the attestation’s predicate type. Example: `https://slsa.dev/provenance/v1`",
+        "kind": "primitive",
+        "type": "string"
+      },
+      "purl": {
+        "name": "purl",
+        "optional": true,
+        "description": "The Package URL (PURL, ECMA-427) of the component the attestation covers, without a version. A consumer needs it to fill in `{version}` in `location`: it says which component's release version to use, in the form described on `ReleaseDetails`. The attestation names its artifacts in its `subject`, but a consumer cannot read that until it has fetched the attestation. Recommended when more than one component is released. To comply with purl, write any `@` in a name as `%40`, as in `pkg:npm/%40scope/name`.",
+        "kind": "reference",
+        "ref": "#PackageURL"
+      },
+      "comment": {
+        "name": "comment",
+        "optional": true,
+        "description": "Additional context or instructions for using the attestation.",
+        "kind": "primitive",
+        "type": "string"
+      }
+    }
+  },
   "#Contact": {
     "name": "#Contact",
     "description": "Contact represents a person or entity responsible for the project, including their name, affiliation, and contact details.",
@@ -680,9 +722,9 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
       "release": {
         "name": "release",
         "optional": true,
-        "description": "Results of security scans run in the build and release process.",
+        "description": "Results of security scans run in the build and release process. Its `location` may include the placeholder `{version}`, as described on `ReleaseDetails`.",
         "kind": "reference",
-        "ref": "#Attestation"
+        "ref": "#ReleaseAttestation"
       }
     }
   },
@@ -865,7 +907,7 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
   },
   "#ReleaseDetails": {
     "name": "#ReleaseDetails",
-    "description": "ReleaseDetails describes the release process for the repository, including automated pipelines, distribution points, changelogs, licenses, and attestations.",
+    "description": "ReleaseDetails describes the release process for the repository, including automated pipelines, distribution points, changelogs, licenses, and attestations. The URLs in `changelog`, `license.url` and `attestations[].location`, and in `repository.security.tools[].results.release.location`, may include the placeholder `{version}`. A consumer replaces it with the version of the release it is looking for. Where the entry has a `purl`, that is the version of the component it names, exactly as it appears in the component's Package URL (PURL), such as `1.2.3` for `pkg:npm/foobar@1.2.3` or `v1.2.3` for a Go module. Where there is no `purl`, as in `changelog` and `license.url`, or the PURL version is a digest, as for `oci`, it is the release version as the project publishes it. The project chooses that form and writes the URL to fit it, such as `v{version}` where the version is `1.2.3`. A repository that releases more than one component should set `purl` on each entry that covers a single component, and should use the placeholder in `changelog` and `license.url` only when its components share one version. `{` and `}` are not valid in a URL (RFC 3986), so in these fields `{version}` is always the placeholder. No other placeholders are defined, and no other field takes one.",
     "kind": "struct",
     "fields": {
       "automated-pipeline": {
@@ -889,25 +931,25 @@ const SchemaFallback = SchemaFallbackParser.createSchema(
       "changelog": {
         "name": "changelog",
         "optional": true,
-        "description": "A URL to the repository’s release changelog. The URL value should include placeholders such as `{version}` if relevant.",
+        "description": "A URL to the repository’s release changelog. It may include the placeholder `{version}`.",
         "kind": "reference",
         "ref": "#URL"
       },
       "license": {
         "name": "license",
         "optional": true,
-        "description": "Describes the license details specifically for releases. This should be used when the release license differs from the repository license.",
+        "description": "Describes the license details specifically for releases. This should be used when the release license differs from the repository license. Its `url` may include the placeholder `{version}`.",
         "kind": "reference",
         "ref": "#License"
       },
       "attestations": {
         "name": "attestations",
         "optional": true,
-        "description": "List of attestations for the repository’s releases.",
+        "description": "List of attestations for the repository’s releases. Each `location` may include the placeholder `{version}`.",
         "kind": "array",
         "itemType": {
           "kind": "reference",
-          "ref": "#Attestation"
+          "ref": "#ReleaseAttestation"
         },
         "minItems": 0
       },

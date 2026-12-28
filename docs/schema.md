@@ -258,9 +258,33 @@ The name or short label of the repository.
 
 The URL where the repository is hosted.
 
+## #ReleaseAttestation
+
+ReleaseAttestation is an `Attestation` produced for each release. It has the same fields, plus `purl`, and its `location` may include the placeholder `{version}`, as described on `ReleaseDetails`.
+
+`location` **[URL](#url)** _Required_
+
+A web location where the attestation can be found. It may include the placeholder `{version}`, as described on `ReleaseDetails`.
+
+`name` **string** _Required_
+
+The name or identifier of the attestation.
+
+`predicate-uri` **string** _Required_
+
+A URI identifying the attestation’s predicate type. Example: `https://slsa.dev/provenance/v1`
+
+`comment` **string**
+
+Additional context or instructions for using the attestation.
+
+`purl` **[PackageURL](#packageurl)**
+
+The Package URL (PURL, ECMA-427) of the component the attestation covers, without a version. A consumer needs it to fill in `{version}` in `location`: it says which component's release version to use, in the form described on `ReleaseDetails`. The attestation names its artifacts in its `subject`, but a consumer cannot read that until it has fetched the attestation. Recommended when more than one component is released. To comply with purl, write any `@` in a name as `%40`, as in `pkg:npm/%40scope/name`.
+
 ## #ReleaseDetails
 
-ReleaseDetails describes the release process for the repository, including automated pipelines, distribution points, changelogs, licenses, and attestations.
+ReleaseDetails describes the release process for the repository, including automated pipelines, distribution points, changelogs, licenses, and attestations. The URLs in `changelog`, `license.url` and `attestations[].location`, and in `repository.security.tools[].results.release.location`, may include the placeholder `{version}`. A consumer replaces it with the version of the release it is looking for. Where the entry has a `purl`, that is the version of the component it names, exactly as it appears in the component's Package URL (PURL), such as `1.2.3` for `pkg:npm/foobar@1.2.3` or `v1.2.3` for a Go module. Where there is no `purl`, as in `changelog` and `license.url`, or the PURL version is a digest, as for `oci`, it is the release version as the project publishes it. The project chooses that form and writes the URL to fit it, such as `v{version}` where the version is `1.2.3`. A repository that releases more than one component should set `purl` on each entry that covers a single component, and should use the placeholder in `changelog` and `license.url` only when its components share one version. `{` and `}` are not valid in a URL (RFC 3986), so in these fields `{version}` is always the placeholder. No other placeholders are defined, and no other field takes one.
 
 `automated-pipeline` **boolean** _Required_
 
@@ -270,17 +294,17 @@ Indicates if the repository uses an automated release pipeline.
 
 A list of 1 or more links describing where the repository’s releases are distributed. This may be the VCS releases page, a package manager, or other distribution points.
 
-`attestations` **array[[Attestation](#attestation)]**
+`attestations` **array[[ReleaseAttestation](#releaseattestation)]**
 
-List of attestations for the repository’s releases.
+List of attestations for the repository’s releases. Each `location` may include the placeholder `{version}`.
 
 `changelog` **[URL](#url)**
 
-A URL to the repository’s release changelog. The URL value should include placeholders such as `{version}` if relevant.
+A URL to the repository’s release changelog. It may include the placeholder `{version}`.
 
 `license` **[License](#license)**
 
-Describes the license details specifically for releases. This should be used when the release license differs from the repository license.
+Describes the license details specifically for releases. This should be used when the release license differs from the repository license. Its `url` may include the placeholder `{version}`.
 
 `lifecycle` **array[[DocumentReference](#documentreference)]**
 
@@ -446,9 +470,9 @@ Results of scheduled or on-demand security scans.
 
 Results of security scans run in the continuous integration process.
 
-`release` **[Attestation](#attestation)**
+`release` **[ReleaseAttestation](#releaseattestation)**
 
-Results of security scans run in the build and release process.
+Results of security scans run in the build and release process. Its `location` may include the placeholder `{version}`, as described on `ReleaseDetails`.
 
 ## #Steward
 
@@ -601,6 +625,7 @@ URL is a web URL beginning with http:// or https://
 [Project]: #project
 [ProjectDocumentation]: #projectdocumentation
 [ProjectRepository]: #projectrepository
+[ReleaseAttestation]: #releaseattestation
 [ReleaseDetails]: #releasedetails
 [Repository]: #repository
 [RepositoryDocumentation]: #repositorydocumentation

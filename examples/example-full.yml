@@ -102,13 +102,15 @@ repository:
     automated-pipeline: true
     attestations:
       - name: Release VEX
+        purl: pkg:npm/foobar
         predicate-uri: https://intoto.VEX
         location: https://example.com/release/{version}#vex
-        comment: Replace {version} with the actual version number for the release you want VEX data for.
+        comment: Replace {version} with the version of the release you want VEX data for.
       - name: Release SBOM
+        purl: pkg:npm/foobar
         predicate-uri: https://intoto.SPDX
         location: https://example.com/release/{version}#spdx
-        comment: Replace {version} with the actual version number for the release you want an SBOM for.
+        comment: Replace {version} with the version of the release you want an SBOM for.
       - name: Maintainer Identity VSA
         location: https://example.com/maintainer-identity
         predicate-uri: https://slsa.dev/verification_summary/v1
@@ -116,7 +118,7 @@ repository:
           This is a VSA that details how trust identities were established for maintainers of the project.
       - name: SCA Scan Results
         location: https://example.com/test-results#{version}
-        predicate-uri: https://slsa.dev/test_results/{version}
+        predicate-uri: https://in-toto.io/attestation/test-result/v0.1
         comment: Results from SCA scan for a specific version
     lifecycle:
       - purl: pkg:npm/foobar
@@ -156,18 +158,16 @@ repository:
           adhoc:
             name: Scheduled SCA Scan Results
             predicate-uri: https://intoto.SCA
-            location: https://example.com/release/{version}#SCA
-            comment: Replace {version} with the actual version number for the release you want VEX data for.
+            location: https://example.com/scans/scheduled#SCA
           ci:
             name: PR SCA Scan Results
             predicate-uri: https://intoto.SCA
-            location: https://example.com/release/{version}#SCA
-            comment: Replace {version} with the actual version number for the release you want VEX data for.
+            location: https://example.com/scans/ci#SCA
           release:
             name: Build & Release SCA Scan Results
             predicate-uri: https://intoto.SCA
             location: https://example.com/release/{version}#SCA
-            comment: Replace {version} with the actual version number for the release you want VEX data for.
+            comment: Replace {version} with the version of the release you want scan results for.
         integration:
           adhoc: true
           ci: true
