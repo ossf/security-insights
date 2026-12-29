@@ -170,7 +170,7 @@ import (
 
 // SecurityInsights defines a schema that projects can use to report information about their security in a machine-processable way. The data tracked within this specification is intended to fill the gaps between simplified solutions such as SECURITY.md and comprehensive automated solutions such as SBOMs. In that gap lay elements that must be self-reported by projects to allow end-users to make informed security decisions.
 #SecurityInsights: {
-	// The Go type is generated from spec/gotypes/go_types.cue instead; see that file for why.
+	// The Go type is generated from gotypes/go_types.cue instead; see that file for why.
 	@go(-)
 
 	// header captures high level metadata about the schema.
