@@ -502,10 +502,6 @@ URL of the steward's own published statement of the support it provides to this 
 
 A stable identifier for the steward's legal entity, written as `scheme:value`. Preferred: a Legal Entity Identifier (ISO 17442), written as `LEI:` followed by the 20-character code. Alternatives: an EU VAT number or a national business register ID.
 
-`market-surveillance-authority` **[Link](#link)**
-
-The market surveillance authority the steward cooperates with under Cyber Resilience Act Article 24(2). Link to the authority's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the authority is not known.
-
 ## #VulnerabilityReporting
 
 VulnerabilityReporting describes how security vulnerabilities can be reported and how they are handled by the project.

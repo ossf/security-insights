@@ -150,9 +150,6 @@ import (
 
 	// The Computer Security Incident Response Team (CSIRT) designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the CSIRT is not known.
 	csirt?: #Link @go(CSIRT,type=*Link)
-
-	// The market surveillance authority the steward cooperates with under Cyber Resilience Act Article 24(2). Link to the authority's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the authority is not known.
-	"market-surveillance-authority"?: #Link @go(MarketSurveillanceAuthority,type=*Link)
 }
 
 // The ProjectRepository object describes a repository that is part of a project, including its name, comment, and URL.
