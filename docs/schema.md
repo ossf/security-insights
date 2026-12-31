@@ -476,7 +476,7 @@ Results of security scans run in the build and release process. Its `location` m
 
 ## #Steward
 
-Steward describes an organization that provides sustained support for the development of this project. While useful for any context, this fits the definition provided by the Cyber Resilience Act, Article 3(14). Naming a steward here records which steward the project works with; it does not by itself assign responsibility to the named entity. The fields are provided by the author of this file for convenience and are not authoritative.
+Steward describes an organization that provides sustained support for the development of this project. While useful for any context, this fits the definition provided by the Cyber Resilience Act, Article 3(14). Naming a steward here records which steward the project works with; it does not by itself assign responsibility to the named entity. Unless the project is its own steward, the fields are provided by the author of this file for convenience and are not authoritative.
 
 `comment` **string** _Required_
 
@@ -488,7 +488,7 @@ A link to the steward, such as its website.
 
 `csirt` **[Link](#link)**
 
-The Computer Security Incident Response Team (CSIRT) designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Provided by the author of this file for convenience; not authoritative. Leave it out if the CSIRT is not known.
+The Computer Security Incident Response Team (CSIRT) designated as coordinator that the steward reports to under Cyber Resilience Act Article 24(3). Link to the CSIRT's own page. Optional; publishing it is not required. Where the project is its own steward, this is the steward's own statement. Otherwise it is provided by the author of this file for convenience and is not authoritative. Leave it out if the CSIRT is not known.
 
 `cybersecurity-policy` **[URL](#url)**
 
