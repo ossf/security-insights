@@ -52,7 +52,7 @@ The CUE definitions use `@go(...)` attributes to drive Go type generation (e.g.,
 
 ## Versioning and the governance bar for changes
 
-- `VERSION` (currently `v2.2.0`) drives the version embedded in OpenAPI/PDF outputs. Bump it deliberately per `docs/versioning-policy.md` (SemVer; breaking changes are a major bump).
+- `VERSION` (currently `v2.3.0`) drives the version embedded in OpenAPI/PDF outputs. Bump it deliberately per `docs/versioning-policy.md` (SemVer; breaking changes are a major bump).
 - `docs/GOVERNANCE.md` makes schema changes intentionally hard: simplicity, stability, and "cautious incremental improvement" are guiding principles. Adding a new field is a meaningful change — it should follow the SIEP (Security Insights Enhancement Proposal) process, not slip in as a small PR.
 - Commits must be signed off (DCO). PRs need at least one maintainer approval.
 

@@ -1,6 +1,6 @@
 header:
-  schema-version: 2.2.0
-  last-updated: '2026-05-08'
+  schema-version: 2.3.0
+  last-updated: '2027-01-01'
   last-reviewed: '2026-05-08'
   url: https://github.com/ossf/security-insights
   comment: This file contains the security information for the Security Insights project.
