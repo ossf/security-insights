@@ -46,7 +46,7 @@ repository:
       primary:     false
   license:
     url: https://github.com/ossf/security-insights/blob/main/LICENSE
-    expression: MIT AND Community Specification License 1.0
+    expression: MIT AND Community-Spec-1.0
   security:
     assessments:
       self:
