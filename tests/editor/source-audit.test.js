@@ -73,7 +73,7 @@ test('editor source avoids user-data innerHTML and wires secure script loading',
   assert.match(app, /EditorUtils\.parseYamlDocument/);
   assert.match(
     page,
-    /integrity="sha384-uwLg6oO8ZhFG2SuQfgmkMtosjtrFYlkPspa\/cXS\+b3D8GLRTHMDl\/mTwqImdlKQO"/
+    /integrity="sha384-ZEeSHfvJKG\+PnrXFTi\/PguKM6OSYNByT\/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"/
   );
   assert.match(page, /crossorigin="anonymous"/);
   assert.match(page, /class="editor-main hidden"/);
