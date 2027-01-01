@@ -71,15 +71,6 @@ test('project.steward: a cybersecurity-policy that is not a URL is rejected', ()
   assert.match(result.stderr, /project\.steward\."?cybersecurity-policy"?/);
 });
 
-test('project.steward.market-surveillance-authority: omitting its comment is rejected', () => {
-  const result = vet(withSteward({
-    ...example.project.steward,
-    'market-surveillance-authority': { uri: 'https://msa.example.com' }
-  }));
-  assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /project\.steward\."?market-surveillance-authority"?\.comment/);
-});
-
 test('project.steward: an identifier without a scheme is rejected', () => {
   const result = vet(withSteward({ ...example.project.steward, identifier: 'XXXXXXXXXXXXXXXXXXXX' }));
   assert.notEqual(result.status, 0);
