@@ -18,7 +18,11 @@ const outputPath = path.join(
 
 function generate() {
   const source = fs.readFileSync(schemaPath, 'utf8');
-  const version = fs.readFileSync(versionPath, 'utf8').trim().replace(/^v/, '');
+  const rawVersion = fs.readFileSync(versionPath, 'utf8').trim();
+  // Same check as fetchSchemaVersion in app.js: #SchemaVersion rejects forms like 3.0.0-dev.
+  const version = /^v?[1-9][0-9]*\.[0-9]+\.[0-9]+$/.test(rawVersion)
+    ? rawVersion.replace(/^v/, '')
+    : null;
   const schema = CueParser.parse(source, { version });
   const serializedTypes = JSON.stringify(schema.types, null, 2);
 

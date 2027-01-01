@@ -37,7 +37,7 @@ test('keyboard users can move through the editor workflow', async ({ page }) => 
 
   await page.getByRole('button', { name: 'Start Fresh' }).click();
   await expect(page.locator('[data-path="header.schema-version"] input')).toHaveValue(
-    versionSource.trim().replace(/^v/, '')
+    versionSource.includes('-') ? '' : versionSource.trim().replace(/^v/, '')
   );
   await page.getByRole('tab', { name: 'Wizard' }).click();
   await expect(page.locator('#wizard-editor')).toBeVisible();

@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const test = require('node:test');
@@ -24,8 +25,35 @@ test('generated fallback schema is current', () => {
   const source = fs.readFileSync(path.join(root, 'spec/schema.cue'), 'utf8');
   const version = fs.readFileSync(path.join(root, 'VERSION'), 'utf8').trim();
   const parsed = CueParser.parse(source, { version });
-  assert.equal(SchemaFallback.version, version.replace(/^v/, ''));
+  assert.equal(
+    SchemaFallback.version,
+    version.includes('-') ? null : version.replace(/^v/, '')
+  );
   assert.deepEqual(SchemaFallback.types, parsed.types);
+});
+
+test('generated fallback schema has no version for a -dev VERSION', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'si-fallback-'));
+  t.after(() => fs.rmSync(dir, { recursive: true }));
+  for (const file of [
+    'scripts/generate-schema-fallback.js',
+    'docs/editor/js/cue-parser.js',
+    'spec/schema.cue'
+  ]) {
+    fs.cpSync(path.join(root, file), path.join(dir, file));
+  }
+  fs.writeFileSync(path.join(dir, 'VERSION'), 'v3.0.0-dev\n');
+
+  const result = spawnSync(
+    process.execPath,
+    [path.join(dir, 'scripts/generate-schema-fallback.js')],
+    { encoding: 'utf8' }
+  );
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(
+    require(path.join(dir, 'docs/editor/js/schema-fallback.js')).version,
+    null
+  );
 });
 
 test('editor source avoids user-data innerHTML and wires secure script loading', () => {
