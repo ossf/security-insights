@@ -167,6 +167,8 @@ import (
 
 // SecurityInsights defines a schema that projects can use to report information about their security in a machine-processable way. The data tracked within this specification is intended to fill the gaps between simplified solutions such as SECURITY.md and comprehensive automated solutions such as SBOMs. In that gap lay elements that must be self-reported by projects to allow end-users to make informed security decisions.
 #SecurityInsights: {
+	// The Go type is generated from gotypes/go_types.cue instead; see that file for why.
+	@go(-)
 
 	// header captures high level metadata about the schema.
 	header: #Header
@@ -256,7 +258,7 @@ import (
 	comment?: string @go(Comment,type=*string)
 
 	// Path to a page containing rules for security-related disclosures.
-	"policy"?: #URL @go(SecurityPolicy,type=*URL)
+	"policy"?: #URL @go(Policy,type=*URL)
 
 	// The PGP public key for secure communication.
 	"pgp-key"?: string @go(PGPKey,type=*URL)

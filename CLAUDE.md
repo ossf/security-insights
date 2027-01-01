@@ -59,6 +59,7 @@ The CUE definitions use `@go(...)` attributes to drive Go type generation (e.g.,
 ## Layout quick reference
 
 - `spec/` — CUE schema (source of truth) and the generated `schema.md`.
+- `gotypes/go_types.cue` — the Go-only shape of `#SecurityInsights` (no conditional rules), read only by `make cuegen`. If a top-level field is added to `#SecurityInsights`, add it there too.
 - `examples/` — canonical example YAMLs (`example-minimum.yml`, `example-full.yml`, multi-repository variants). These double as fixtures for `make lintyml`; keep them valid.
 - `cmd/cue2openapi/`, `cmd/openapi2md/` — Go generators, each its own module.
 - `docs/` — Jekyll site published to GitHub Pages. `_config.yml`, `_layouts/`, `_includes/`, plus generated `index.md` and `schema.md`.

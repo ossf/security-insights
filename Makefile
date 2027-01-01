@@ -2,6 +2,7 @@ lintcue:
 	@echo "  >  Linting CUE schema ..."
 	@cd spec
 	@cue vet ./spec --all-errors
+	@cue vet -d '#SecurityInsightsType' spec/schema.cue gotypes/go_types.cue examples/example-full.yml
 
 lintyml:
 	@echo "  >  Linting YAML files ..."
@@ -37,7 +38,7 @@ lintcompat:
 
 cuegen:
 	@echo "  >  Generating types from cue schema ..."
-	@cue exp gengotypes spec/schema.cue
+	@cue exp gengotypes spec/schema.cue gotypes/go_types.cue
 	@echo "  >  vet the generated go types ..."
 	@go vet cue_types_gen.go
 
