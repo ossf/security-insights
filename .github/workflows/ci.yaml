@@ -44,6 +44,8 @@ jobs:
 
       - name: Setup Cue
         uses: cue-lang/setup-cue@b0e30e540a2dae47304ebf16586a5b2db023b61c # v2.0.0
+        with:
+          version: v0.18.1
 
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -96,6 +98,8 @@ jobs:
 
       - name: Setup Cue
         uses: cue-lang/setup-cue@b0e30e540a2dae47304ebf16586a5b2db023b61c # v2.0.0
+        with:
+          version: v0.18.1
 
       - name: Validate the last release's example files against the schema
         run: make lintcompat
